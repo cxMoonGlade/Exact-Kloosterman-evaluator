@@ -1,0 +1,20 @@
+{
+  "schema": "ah_scalar_norm_bounded_diagnostic.v1",
+  "question": "For small unramified binary rings and principal units, do independent integer Bareiss determinants agree exactly with Frobenius products, and do the displayed displacement, Schur, inverse, and reconstruction identities hold?",
+  "inputs": {
+    "rho": [1, 2, 3, 4],
+    "e": [1, 2, 3, 4, 8, 12],
+    "binary_moduli_low_first": [[1, 1], [1, 1, 1], [1, 1, 0, 1], [1, 1, 0, 0, 1]],
+    "lift": "Successive monic G(h)=(-1)^rho Even(h(X)h(-X)); verify its fixed-point equation and sigma^rho=id at each tested width.",
+    "alpha": "1+2u. Exhaust all principal units at e=2; use the unique unit at e=1; otherwise zero, all-one, coordinate u and 12 seeded random u vectors, deduplicated.",
+    "seed": 20261116
+  },
+  "references": {
+    "determinant": "Build multiplication matrix columns by the independent companion-vector recurrence; integer Bareiss with exact divisions, then reduce modulo 2^e.",
+    "norm_product": "Naive coefficient convolution and monic reduction; multiply the rho conjugates under substitution x -> x^2.",
+    "identities": "Dense modular matrix arithmetic checks generators, first-column reconstruction, last-row correlation, balanced Schur generators, inverse generators, identity modulo two, and products of leaf pivots. Dense unit Gaussian inversion is a reference helper, not a claimed fast implementation."
+  },
+  "budget": {"wall_seconds": 30, "maximum_rho": 4, "maximum_e": 12, "performance_claims": false},
+  "decision_rule": "PASS only if every equality is exact modulo 2^e, every asserted unit/divisibility precondition holds, every Frobenius product is scalar, and all selected cases complete within budget. Any mismatch fails and records its case.",
+  "excluded_claims": ["No proof of asymptotic complexity", "No validation of semilinear triangularization or AH acquisition", "No benchmark", "Finite examples do not replace the algebraic proof", "Field lifting and some elementary scalar helpers remain shared"]
+}
