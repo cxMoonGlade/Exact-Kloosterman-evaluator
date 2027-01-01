@@ -1,0 +1,97 @@
+{
+  "status": "completed",
+  "N": 3,
+  "ell": 5,
+  "rank": 4,
+  "qubits": 15,
+  "environment": {
+    "python": "3.13.15",
+    "flint": "3.6.0",
+    "python_flint": "0.9.0",
+    "machine": "x86_64",
+    "cpus_allowed": [
+      0
+    ],
+    "original_binaries": {
+      "exact.so": "091ff3884f91bf99220566f4c6fccc722d461cc2c49810bd4e9f2b3c057f41b4",
+      "libacq.so": "82d41a29776a32bc4731c704f31f9b118b30a38383f7fa27aede995225851435"
+    }
+  },
+  "K": {
+    "f": "0xb",
+    "low_terms": [
+      0,
+      1
+    ],
+    "candidates_screened": 1,
+    "candidates_given_to_flint": 1,
+    "rabin": {
+      "frobenius_returns_x": true,
+      "gcd_at": {
+        "1": 1
+      },
+      "irreducible": true
+    },
+    "seconds": 9.607896208763123e-05
+  },
+  "E": {
+    "seed": 3357941219,
+    "attempts": 1,
+    "g": [
+      "0x2",
+      "0x5",
+      "0x5",
+      "0x4",
+      "0x5",
+      "0x1"
+    ],
+    "seconds": 8.532777428627014e-05
+  },
+  "query": {
+    "seed": 3374718435,
+    "v": "0x6130",
+    "u": "0x198f"
+  },
+  "seconds": {
+    "engine": {
+      "acquire": 0.014907715,
+      "field_setup": 3.882e-05,
+      "norm_and_parameter": 3.6847e-05,
+      "query": 0.000131858
+    },
+    "constructor_wall": 0.014950733,
+    "amplitude_wall": 0.000199623
+  },
+  "peak_memory_mb": {
+    "after_first_stage": 38.078125,
+    "after_query": 38.32421875
+  },
+  "result": {
+    "norm": "0x6",
+    "parameter": "0x6",
+    "parameter_degree_over_F2": 3,
+    "parameter_trace": 0,
+    "Kl": "0x17",
+    "Kl_sign": 1,
+    "Kl_bits": 5,
+    "log2_abs_Kl": 4.523561956057013,
+    "log2_deligne_bound": 6.5,
+    "amplitude": "(-1)^r * 2^N * Kl / 2^(N*ell)",
+    "log2_abs_amplitude": -7.476438043942987,
+    "log2_probability": -14.952876087885974
+  },
+  "checks": {
+    "one_norm_and_one_sum": true,
+    "displacement_is_u_plus_v": true,
+    "denominator_is_2^n": true,
+    "amplitude_is_(-1)^r_q_Kl_over_2^n": true,
+    "deligne_bound": true,
+    "counting_lemma_low_bits": true,
+    "norm_equals_determinant": true,
+    "sum_equals_enumeration": true
+  },
+  "check_seconds": {
+    "trace_and_degree": 6.2230974435806274e-06,
+    "determinant": 3.1966716051101685e-05
+  }
+}

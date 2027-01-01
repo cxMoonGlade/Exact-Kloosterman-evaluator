@@ -1,0 +1,32 @@
+02:41:52 N=1024 ell=12 rank=11 qubits=12288; allowed CPUs [0]
+02:41:52 sha256 45eacd72c98ae4fd ah_exact/__init__.py
+02:41:52 sha256 e0311593e97441e7 ah_exact/walk.py
+02:41:52 sha256 02db18b16ba70290 ah_exact/_native/query.py
+02:41:52 sha256 3b2eb7f0100fde47 ah_exact/_native/structured.py
+02:41:52 sha256 c9270b53e851cb73 ah_exact/_native/binary.py
+02:41:52 sha256 091ff3884f91bf99 ah_exact/_native/exact.so
+02:41:52 sha256 82d41a29776a32bc ah_exact/_native/libacq.so
+02:41:52 sha256 f2fd002d770f3e1d ah_residual_20261218/walkseedless/engine.py
+02:41:52 f = x^1024 + sum of x^i for i in [0, 2, 3, 6, 7, 9]; 180 candidates, 25 given to FLINT; Rabin test True; 0.3 s
+02:43:00 g of degree 12 over K found at attempt 9; 68.3 s
+02:43:00 vertices drawn; u+v has 12287 bits; peak memory so far 41 MB
+02:43:00 first stage and field setup: start
+03:05:13 first stage and field setup: done in 1333.055 s; peak memory 3652 MB
+03:05:13 amplitude query: start
+03:10:45 amplitude query: done in 332.178 s; peak memory 3652 MB
+03:10:45   engine timer acquire: 1325.273 s
+03:10:45   engine timer field_setup: 7.782 s
+03:10:45   engine timer norm_and_parameter: 0.009 s
+03:10:45   engine timer query: 332.169 s
+03:10:48 Kl_11(c): sign -1, 5120 bits, log2|Kl| = 5119.773 (bound 5123.459); parameter of degree 1024 over F_2, trace 1
+03:10:48 log2 of the probability of u from v: -12288.455
+03:10:48 check one_norm_and_one_sum True
+03:10:48 check displacement_is_u_plus_v True
+03:10:48 check denominator_is_2^n True
+03:10:48 check amplitude_is_(-1)^r_q_Kl_over_2^n True
+03:10:48 check deligne_bound True
+03:10:48 check counting_lemma_low_bits True
+03:10:48 check norm_equals_determinant True
+03:10:48 status completed -> run_N1024_L12.json
+process: wall 1736.27 s, user 1732.97 s, sys 1.66 s, max RSS 3739700 kB
+exit=0

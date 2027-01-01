@@ -2,7 +2,27 @@
 
 AH (Artin–Hasse) computes hyper-Kloosterman sums exactly over binary fields, allowing both the field degree and rank to grow. These integers determine position probabilities for quantum walks on norm graphs at half their minimum operator period.
 
-This repository contains the arithmetic evaluator and the comparison methods. Given a binary-field representation, a nonzero field parameter and a rank, the evaluator returns a signed integer. The [quantum task description](docs/quantum_task.md) explains how these evaluations give exact probabilities and samples of complete vertex labels.
+For *Exact Amplitudes on Demand for Half-Period Quantum Walks on Norm Graphs*, this repository provides the evaluator, walk and sampling programs, comparison methods, and the experimental data. The [reproduction guide](reproduce/README.md) maps each figure, table and sampling experiment to its records and commands.
+
+## Reproduce the paper
+
+Run from the repository root. These commands check the records for Figure 3 and Table I, the 12,288-qubit calculation and the online 64-qubit experiment with the Python standard library.
+
+```sh
+python3 -m reproduce.comparison
+python3 -m reproduce.amplitude check
+python3 -m reproduce.online64
+```
+
+After [building the evaluator](#build-and-run) and [installing the experiment dependencies](reproduce/README.md#software-and-measurements), run a small amplitude query, repeat the two distribution tests with fresh evaluations and regenerate Figure 4.
+
+```sh
+python3 -m reproduce.amplitude walk --small --generate
+python3 -m reproduce.single.gof
+python3 -m reproduce.single.summary --out fig4
+```
+
+For the complete runs see the [12,288-qubit query](reproduce/amplitude/README.md), [single-field sampling through 576 qubits](reproduce/single/README.md), [64-qubit product experiment](reproduce/online64/README.md) and [timing comparisons and integer checks](reproduce/comparison/README.md).
 
 ## Quantum task
 
@@ -12,7 +32,7 @@ Each nonzero-displacement amplitude is a normalized hyper-Kloosterman sum of ran
 
 Including preprocessing, probability queries take deterministic polynomial bit time and sampling takes expected polynomial bit time, jointly in $N$ and $\ell$. The cases $N=1$ and $\ell=2$ use direct samplers. The [task description](docs/quantum_task.md) gives the formulas, expected query count and total costs.
 
-In the code and data, `N` denotes the binary-field degree and `L` the arithmetic rank: $L=r=\ell-1$. Each sampled position has $n=N\ell$ bits.
+In the comparison programs, `N` denotes the binary-field degree and `L` the arithmetic rank $L=r=\ell-1$. Each sampled position has $n=N\ell$ bits.
 
 ## Evaluator
 
@@ -55,6 +75,22 @@ The default method `full` solves the structured system at full order. The option
 
 Three steps are worth knowing when reading the code. Elimination runs on a rescaled system and chooses its working precision at each node of the recursion. The minimal polynomial of a parameter comes from the Berlekamp–Massey algorithm. Each scalar norm is computed as a quotient of two resultants.
 
+## Walk in field coordinates
+
+[Walk](ah_exact/walk.py) accepts one or more monic irreducible polynomials over the supplied base field, with coefficients in ascending order. It uses python-flint for the field operations. This example queries the amplitude from vertex 0x6130 to vertex 0x198f in a degree-five extension of GF(8).
+
+```python
+from ah_exact.walk import Walk, Tape
+
+walk = Walk(3, 0xb, [[2, 5, 5, 4, 5, 1]])
+assert walk.amplitude(0x198f, 0x6130) == (184, 32768)
+tape = Tape(seed=17)
+u, numerator, denominator = walk.sample(0x6130, tape=tape)
+assert walk.amplitude(u, 0x6130) == (numerator, denominator)
+```
+
+The second and third return values describe the signed amplitude at the sampled vertex. For repeated samples, reuse the same tape. Omitting the tape selects system randomness. The original single-field sampling experiment uses its own field and random-draw conventions, preserved in [single](reproduce/single/README.md).
+
 ## Comparison methods
 
 | Method | Entry point |
@@ -69,7 +105,7 @@ These methods first tabulate all $2^N-1$ values. The PARI environment used cypar
 
 ## PARI baseline
 
-The [full-table implementation](core/pari_variable_rank_20260930/code/methods.py) has a [25-point result table](results/pari_25_cells.csv) covering 75 runs and 300 exact integer outputs.
+The [full-table implementation](core/pari_variable_rank_20260930/code/methods.py) has a [25-point timing table](results/pari_25_cells.csv) covering 75 runs. The [process records](reproduce/comparison/figure3_runs.csv) include the 300 signed integer outputs in the rows marked `pari_cyclic`.
 
 `run_pari` constructs the supplied binary field and finds a primitive element. It then computes an integer cyclic-polynomial power and extracts the requested coefficients using discrete logarithms. The GP function is embedded in the cypari2 adapter, which accepts ranks `L ∈ {4,6,8,12,16}`.
 

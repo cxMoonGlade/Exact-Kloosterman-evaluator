@@ -4,7 +4,9 @@
   "cells": 25,
   "successful_workers": 75,
   "exact_outputs": 300,
-  "source": "artifact/recomputed/aligned_175_cells.csv",
-  "source_sha256": "87556d7e154d46918d3b0fd9be5aa91229d5c5dd52f425e290b8539267eb0eac",
-  "scope": "Filtered view of verified archived timings; no new evaluator run."
+  "source": "reproduce/comparison/figure3_runs.csv",
+  "source_sha256": "5d9a963f43a06f1e6c2d3400806b352b50149a9b45f029ab02ba4bd9aaa7ffeb",
+  "scope": "The pari_cyclic rows give individual times and four signed outputs per process. Join to inputs by (N, r).",
+  "inputs": "reproduce/comparison/cases.csv",
+  "inputs_sha256": "866c09b0193bbb1c30844eb19f43cae4480c36e20b87cfe9c8237795205ea69b"
 }
